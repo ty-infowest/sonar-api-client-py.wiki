@@ -1,6 +1,22 @@
 Lets try searching for a ticket by ID
 
 ```python
-ticket_by_id = Ticket.query().search.int_search('id', 1).get()['operation_0']['entities']
+ticket_by_id = Ticket.query().search.int_search('id', 3).get()['operation_0']['entities'][0]
 
-print(
+print(f"Ticket Name: {ticket_by_id['subject']} (ID: {ticket_by_id['id']})")
+```
+Due to the way I have re-written this tool, the returned data will come as a Dict of Dict of List of Dicts. Or a better way to think of it is
+```json
+{ 'operation_0': {
+    'entities': [
+      {First Entities}, 
+      {Second Entity}
+     ]
+   }
+}
+```
+This is done because of the ability to batch requests. Each set of requests is an operation starting from zero. This is why the block
+```python
+['operation_0']['entities'][0]
+```
+is used when getting first. to get the final dict of data to use.
