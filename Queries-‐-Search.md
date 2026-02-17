@@ -1,3 +1,4 @@
+# Gist
 Lets try searching for a ticket by ID
 
 ```python
@@ -20,3 +21,14 @@ This is done because of the ability to batch requests. Each set of requests is a
 ['operation_0']['entities'][0]
 ```
 is used when getting first. to get the final dict of data to use.
+
+# Understanding Search
+The `Search` feature has 6 main methods.
+String, Int, Float, Boolean, Date, and Date Time
+All are accessed by passing the query object into search e.g. 
+```python
+Ticket.query().search
+```
+This will query the Ticket object class, then pass it to search, you then need to decide what to search by.
+All searches follow a pretty simple format. Field to Search, Value to Search by, and Operator.
+E.g. int_search('id', {id:int64}, '==') 
